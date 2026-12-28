@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoshPolysh | Book a set</title>
+<meta name="description" content="PoshPolysh, private nail tech specializing in acrylics. Scarborough / Victoria Park area. Pick your service, art tier, date and time, then send your booking request.">
+<style>
+:root{--pink:#d96c85;--pink-soft:#fbe9ee;--brown:#4a2c20;--brown2:#7a4a35;--cream:#fffaf7;--ink:#2b1a14;--muted:#8a6f63;--line:#f0d9de;--ok:#2e7d4f}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:linear-gradient(180deg,#fff5f7,var(--cream) 320px);color:var(--ink)}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 64px}
+header{text-align:center;padding:18px 0 6px}
+.logo{font-size:15px;letter-spacing:.35em;text-transform:uppercase;color:var(--pink)}
+h1{margin:6px 0 4px;font-size:44px;font-weight:400;color:var(--brown)}h1 em{color:var(--pink);font-style:italic}
+.sub{color:var(--muted);font-size:15px;line-height:1.5}.sub a{color:var(--pink);text-decoration:none}
+.bow{font-size:22px;color:var(--pink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 8px 28px rgba(122,74,53,.07)}
+h2{margin:0 0 4px;font-size:21px;color:var(--brown);font-weight:400}
+.hint{color:var(--muted);font-size:13.5px;margin:0 0 12px;line-height:1.45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{grid-template-columns:1fr 1fr 1fr}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-align:left;cursor:pointer;font-family:inherit;font-size:15px;color:var(--ink);width:100%}
+.opt small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.4}
+.opt .price{color:var(--pink);font-weight:bold}
+.opt.sel{border-color:var(--pink);background:var(--pink-soft)}
+.opt:disabled{opacity:.38;cursor:not-allowed}
+.dates{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.date{flex:0 0 62px;text-align:center;padding:10px 4px}
+.date b{display:block;font-size:18px}.date span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.times{display:flex;flex-wrap:wrap;gap:8px}.time{width:auto;padding:10px 14px;border-radius:999px}
+.total{display:flex;justify-content:space-between;align-items:baseline;background:var(--pink-soft);border-radius:14px;padding:14px 16px;margin-top:14px}
+.total b{font-size:26px;color:var(--brown)}.total span{color:var(--muted);font-size:13px}
+input,textarea,select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;background:#fff;color:var(--ink)}
+label{font-size:13px;color:var(--muted);display:block;margin:12px 0 5px}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:999px;padding:15px;font-family:inherit;font-size:16px;cursor:pointer;text-decoration:none;margin-top:10px}
+.btn.primary{background:linear-gradient(90deg,var(--pink),#c4526f);color:#fff}
+.btn.ghost{background:#fff;border:1.5px solid var(--pink);color:var(--pink)}
+.btn.brown{background:var(--brown);color:#fff}
+.summary{white-space:pre-wrap;background:#fff8f5;border:1px dashed var(--pink);border-radius:14px;padding:14px;font-size:14.5px;line-height:1.55}
+.note{font-size:13px;color:var(--muted);line-height:1.55}
+.banner{background:#fff3cd;border:1px solid #ecd28a;color:#6b5510;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:12px 0;line-height:1.5}
+.hidden{display:none}
+.dayrow{display:grid;grid-template-columns:86px 52px 1fr 1fr;gap:8px;align-items:center;margin:8px 0}
+.dayrow select{padding:9px}
+.switch{width:48px;height:28px;border-radius:999px;border:1.5px solid var(--line);background:#eee;position:relative;cursor:pointer;padding:0}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.15s}
+.switch.on{background:var(--pink);border-color:var(--pink)}.switch.on::after{left:22px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px;line-height:1.6}
+.tierlist{font-size:13px;color:var(--muted);line-height:1.55;margin:10px 0 0;padding-left:18px}
+@media(max-width:430px){h1{font-size:36px}.grid3{grid-template-columns:1fr 1fr}.dayrow{grid-template-columns:74px 48px 1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo">Posh Polysh</div>
+<h1>Book your <em>set</em> <span class="bow">🎀</span></h1>
+<p class="sub">Private nail tech specializing in acrylics<br>Scarborough / Victoria Park area<br><a href="https://www.instagram.com/poshpolysh/" target="_blank" rel="noopener">@poshpolysh on Instagram</a></p>
+</header>
+
+<div id="previewBanner" class="banner hidden">Previewing availability saved on this device. Customers see the published availability until the repo file is updated.</div>
+
+<section class="card">
+<h2>1. Pick your service</h2>
+<p class="hint">Full sets and fill-ins are priced by length. Art tiers are added on top.</p>
+<div class="grid" id="services"></div>
+<div id="lengthBox">
+<label>Length <span id="lengthGuide"></span></label>
+<div class="grid" id="lengths"></div>
+</div>
+<div id="toesBox" class="hidden">
+<label>Toes</label>
+<div class="grid" id="toes"></div>
+</div>
+</section>
+
+<section class="card" id="tierCard">
+<h2>2. Art tier</h2>
+<p class="hint">Not sure? Pick the closest. PoshPolysh confirms your tier from your inspo photo.</p>
+<div class="grid" id="tiers"></div>
+<ul class="tierlist">
+<li><b>Tier 1:</b> traditional French, simple art (lines/dots), one colour polish/airbrush/cat eye, blooming gel</li>
+<li><b>Tier 2:</b> 3D lines and art, two charms per hand, three designs, isolated chrome, minimal rhinestone, ombre</li>
+<li><b>Tier 3:</b> almost every nail different, 3D art up to 3 nails/hand, 1-2 junk nails, blinged Frenchie 2/hand, 3+ charms/hand, detailed art</li>
+<li><b>Tier 4:</b> fully customized, every nail different, detailed 3D art, 3+ junk nails, blinged Frenchie 3+/hand, 3+ bangled nails, detailed art</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>3. Date and time</h2>
+<p class="hint">Only available start times are shown. This sends a booking <b>request</b>; your spot is confirmed in DM.</p>
+<div class="dates" id="dates"></div>
+<label>Available times</label>
+<div class="times" id="times"></div>
+<p class="note" id="noTimes"></p>
+</section>
+
+<section class="card">
+<h2>4. Your request</h2>
+<label>Your name</label>
+<input id="custName" placeholder="e.g. Maya" autocomplete="name">
+<label>Inspo / notes (optional)</label>
+<textarea id="custNotes" rows="2" placeholder="Colours, shape, occasion... you can send inspo photos in the DM"></textarea>
+<div class="total"><span>Estimated total<br>confirmed by PoshPolysh</span><b id="total">$0</b></div>
+<p class="note">Deposit to secure your appointment, amount confirmed in DM. Exact location is shared after confirmation.</p>
+<label>Ready-to-send message</label>
+<div class="summary" id="summary">Pick a service, date and time above.</div>
+<button class="btn ghost" id="copyBtn">Copy booking request</button>
+<a class="btn primary" href="https://ig.me/m/poshpolysh" target="_blank" rel="noopener">Send via Instagram DM</a>
+<p class="note" id="copyMsg"></p>
+</section>
+
+<section class="card">
+<h2>Owner</h2>
+<p class="hint">For PoshPolysh: set this week's availability. Changes save on this device for preview; export and update the published file so customers see them.</p>
+<button class="btn brown" id="toggleEditor">Edit availability</button>
+<div id="editor" class="hidden">
+<div id="days"></div>
+<label>Block a date (day off)</label>
+<div style="display:flex;gap:8px"><input type="date" id="blockDate"><button class="btn ghost" id="addBlock" style="width:auto;margin:0;padding:10px 16px">Block</button></div>
+<div id="blockedList" class="note"></div>
+<button class="btn primary" id="saveAvail">Save availability on this device</button>
+<button class="btn ghost" id="exportAvail">Copy export code (to publish)</button>
+<label>Import availability code</label>
+<textarea id="importBox" rows="3" placeholder="Paste exported JSON here"></textarea>
+<button class="btn ghost" id="importAvail">Import</button>
+<button class="btn ghost" id="resetAvail">Reset to published availability</button>
+<p class="note" id="editorMsg"></p>
+</div>
+</section>
+
+<footer>PoshPolysh 🎀 Elevating beauty, one set at a time<br>Booking requests are confirmed in Instagram DMs.</footer>
+</div>
+
+<script>
+const MENU={
+ services:[
+  {id:'full',name:'Full set',desc:'New acrylic set',prices:{short:25,medium:30,long:35,xlong:40}},
+  {id:'fill',name:'Fill-in',desc:'Refill existing set',prices:{short:15,medium:20,long:25,xlong:30}},
+  {id:'toes',name:'Toes',desc:'Acrylic toes or gel polish',prices:null}
+ ],
+ lengths:[
+  {id:'short',name:'Short',guide:'0-2'},{id:'medium',name:'Medium',guide:'3-4'},
+  {id:'long',name:'Long',guide:'5-7'},{id:'xlong',name:'X-Long',guide:'8-10'}
+ ],
+ toes:[{id:'acrylic',name:'Acrylic toes',priceLabel:'$20-25',price:20,range:true},{id:'gel',name:'Gel polish',priceLabel:'$10',price:10}],
+ tiers:[
+  {id:'none',name:'No art tier',price:0,desc:'Plain set'},
+  {id:'t1',name:'Tier 1',price:20,desc:'French, simple art, one colour'},
+  {id:'t2',name:'Tier 2',price:25,desc:'Charms, chrome, ombre'},
+  {id:'t3',name:'Tier 3',price:30,desc:'3D, junk nails, detailed art'},
+  {id:'t4',name:'Tier 4',price:40,desc:'Fully customized, every nail different'}
+ ]
+};
+const DAYNAMES=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+let published=null, avail=null, usingLocal=false;
+let sel={service:'full',length:'medium',toes:'acrylic',tier:'none',date:null,time:null};
+
+function fmtTime(t){let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap}
+function slotsFor(day){const d=avail.weekly[day];if(!d||!d.enabled)return[];let out=[];let[h]=d.start.split(':').map(Number);let[e]=d.end.split(':').map(Number);for(let x=h;x<e;x++)out.push(String(x).padStart(2,'0')+':00');return out}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function prettyDate(s){const d=new Date(s+'T12:00:00');return DAYNAMES[d.getDay()]+', '+d.toLocaleDateString('en-CA',{month:'long',day:'numeric'})}
+
+async function loadAvail(){
+ try{published=await (await fetch('availability.json',{cache:'no-store'})).json()}catch(e){
+  published={weekly:{0:{enabled:false,start:'10:00',end:'18:00'},1:{enabled:false,start:'10:00',end:'18:00'},2:{enabled:true,start:'10:00',end:'18:00'},3:{enabled:true,start:'10:00',end:'18:00'},4:{enabled:true,start:'10:00',end:'18:00'},5:{enabled:true,start:'10:00',end:'18:00'},6:{enabled:true,start:'10:00',end:'18:00'}},blockedDates:[],blockedSlots:{}};
+ }
+ const local=localStorage.getItem('poshpolysh-availability');
+ if(local){try{avail=JSON.parse(local);usingLocal=true}catch(e){avail=structuredClone(published)}}
+ else avail=structuredClone(published);
+ document.getElementById('previewBanner').classList.toggle('hidden',!usingLocal);
+ renderAll();renderEditor();
+}
+
+function optBtn(label,sub,price,selected,onclick,disabled){
+ const b=document.createElement('button');b.className='opt'+(selected?' sel':'');b.disabled=!!disabled;
+ b.innerHTML=label+(price?' <span class="price">'+price+'</span>':'')+(sub?'<small>'+sub+'</small>':'');
+ b.onclick=onclick;return b;
+}
+function renderServices(){
+ const box=document.getElementById('services');box.innerHTML='';
+ MENU.services.forEach(s=>box.appendChild(optBtn(s.name,s.desc,s.prices?'$'+s.prices[sel.length]:'',sel.service===s.id,()=>{sel.service=s.id;renderAll()})));
+ document.getElementById('lengthBox').classList.toggle('hidden',sel.service==='toes');
+ document.getElementById('toesBox').classList.toggle('hidden',sel.service!=='toes');
+ document.getElementById('tierCard').classList.toggle('hidden',sel.service==='toes');
+ const lb=document.getElementById('lengths');lb.innerHTML='';
+ const svc=MENU.services.find(s=>s.id===sel.service);
+ MENU.lengths.forEach(l=>lb.appendChild(optBtn(l.name,'Length '+l.guide,svc.prices?'$'+svc.prices[l.id]:'',sel.length===l.id,()=>{sel.length=l.id;renderAll()})));
+ const tb=document.getElementById('toes');tb.innerHTML='';
+ MENU.toes.forEach(t=>tb.appendChild(optBtn(t.name,'',t.priceLabel,sel.toes===t.id,()=>{sel.toes=t.id;renderAll()})));
+ const tierBox=document.getElementById('tiers');tierBox.innerHTML='';
+ MENU.tiers.forEach(t=>tierBox.appendChild(optBtn(t.name,t.desc,t.price?'+$'+t.price:'',sel.tier===t.id,()=>{sel.tier=t.id;renderAll()})));
+}
+function availableTimes(dateStr){
+ const d=new Date(dateStr+'T12:00:00');
+ if((avail.blockedDates||[]).includes(dateStr))return[];
+ let slots=slotsFor(d.getDay());
+ const blocked=(avail.blockedSlots||{})[dateStr]||[];
+ slots=slots.filter(s=>!blocked.includes(s));
+ const now=new Date();
+ if(dateStr===iso(now))slots=slots.filter(s=>{const[h,m]=s.split(':').map(Number);const t=new Date(now);t.setHours(h,m,0,0);return t>now});
+ return slots;
+}
+function renderDates(){
+ const box=document.getElementById('dates');box.innerHTML='';
+ const today=new Date();
+ for(let i=0;i<14;i++){
+  const d=new Date(today);d.setDate(today.getDate()+i);
+  const s=iso(d),has=availableTimes(s).length>0;
+  const b=document.createElement('button');b.className='opt date'+(sel.date===s?' sel':'');b.disabled=!has;
+  b.innerHTML='<span>'+DAYNAMES[d.getDay()].slice(0,3)+'</span><b>'+d.getDate()+'</b><span>'+d.toLocaleDateString('en-CA',{month:'short'})+'</span>';
+  b.onclick=()=>{sel.date=s;sel.time=null;renderAll()};
+  box.appendChild(b);
+ }
+ const tb=document.getElementById('times');tb.innerHTML='';
+ const note=document.getElementById('noTimes');
+ if(!sel.date){note.textContent='Pick a date to see available times.';return}
+ const times=availableTimes(sel.date);
+ note.textContent=times.length?'':'No times left that day. Try another date.';
+ times.forEach(t=>{const b=optBtn(fmtTime(t),'','',sel.time===t,()=>{sel.time=t;renderAll()});b.classList.add('time');tb.appendChild(b)});
+}
+function estimate(){
+ if(sel.service==='toes'){const t=MENU.toes.find(x=>x.id===sel.toes);return{label:t.priceLabel,low:t.price}}
+ const svc=MENU.services.find(s=>s.id===sel.service);
+ const tier=MENU.tiers.find(t=>t.id===sel.tier);
+ const total=svc.prices[sel.length]+tier.price;
+ return{label:'$'+total,low:total};
+}
+function summaryText(){
+ const svc=MENU.services.find(s=>s.id===sel.service);
+ const tier=MENU.tiers.find(t=>t.id===sel.tier);
+ const name=document.getElementById('custName').value.trim();
+ const notes=document.getElementById('custNotes').value.trim();
+ let lines=['Hi PoshPolysh! I would like to request a booking.'];
+ if(name)lines.push('Name: '+name);
+ if(sel.service==='toes'){const t=MENU.toes.find(x=>x.id===sel.toes);lines.push('Service: '+t.name+' ('+t.priceLabel+')')}
+ else{
+  const len=MENU.lengths.find(l=>l.id===sel.length);
+  lines.push('Service: '+svc.name+', '+len.name+' length ('+len.guide+') - $'+svc.prices[sel.length]);
+  lines.push('Art: '+tier.name+(tier.price?' (+$'+tier.price+')':''));
+ }
+ lines.push('Estimated total: '+estimate().label+' (to be confirmed)');
+ lines.push('Requested: '+(sel.date?prettyDate(sel.date):'date to pick')+(sel.time?' at '+fmtTime(sel.time):''));
+ if(notes)lines.push('Notes: '+notes);
+ lines.push('I can send inspo photos here. Please let me know the deposit to secure my spot.');
+ return lines.join('\n');
+}
+function renderSummary(){
+ document.getElementById('total').textContent=estimate().label;
+ document.getElementById('summary').textContent=(sel.date&&sel.time)?summaryText():'Pick a service, date and time above. Your ready-to-send message will appear here.';
+}
+function renderAll(){renderServices();renderDates();renderSummary()}
+
+document.getElementById('custName').addEventListener('input',renderSummary);
+document.getElementById('custNotes').addEventListener('input',renderSummary);
+document.getElementById('copyBtn').onclick=async()=>{
+ const msg=document.getElementById('copyMsg');
+ if(!sel.date||!sel.time){msg.textContent='Pick a date and time first.';return}
+ try{await navigator.clipboard.writeText(summaryText());msg.textContent='Copied. Tap Send via Instagram DM and paste it in.'}
+ catch(e){msg.textContent='Copy did not work on this browser. Long-press the message above to copy it manually.'}
+};
+
+/* Owner editor */
+let draft=null;
+function hourOptions(selected){let out='';for(let h=7;h<=21;h++){const v=String(h).padStart(2,'0')+':00';out+='<option value="'+v+'"'+(v===selected?' selected':'')+'>'+fmtTime(v)+'</option>'}return out}
+function renderEditor(){
+ draft=structuredClone(avail);
+ const box=document.getElementById('days');box.innerHTML='';
+ [1,2,3,4,5,6,0].forEach(day=>{
+  const d=draft.weekly[day]||{enabled:false,start:'10:00',end:'18:00'};draft.weekly[day]=d;
+  const row=document.createElement('div');row.className='dayrow';
+  row.innerHTML='<b>'+DAYNAMES[day].slice(0,3)+'</b>';
+  const sw=document.createElement('button');sw.className='switch'+(d.enabled?' on':'');sw.setAttribute('aria-label',DAYNAMES[day]+' on or off');
+  sw.onclick=()=>{d.enabled=!d.enabled;sw.classList.toggle('on',d.enabled)};
+  const start=document.createElement('select');start.innerHTML=hourOptions(d.start);start.onchange=()=>d.start=start.value;
+  const end=document.createElement('select');end.innerHTML=hourOptions(d.end);end.onchange=()=>d.end=end.value;
+  row.append(sw,start,end);box.appendChild(row);
+ });
+ renderBlocked();
+}
+function renderBlocked(){
+ const el=document.getElementById('blockedList');
+ const dates=draft.blockedDates||[];
+ el.innerHTML=dates.length?'Blocked: '+dates.map(d=>prettyDate(d)+' <a href="#" data-unblock="'+d+'">remove</a>').join(' · '):'No blocked dates.';
+ el.querySelectorAll('[data-unblock]').forEach(a=>a.onclick=e=>{e.preventDefault();draft.blockedDates=draft.blockedDates.filter(x=>x!==a.dataset.unblock);renderBlocked()});
+}
+document.getElementById('toggleEditor').onclick=()=>document.getElementById('editor').classList.toggle('hidden');
+document.getElementById('addBlock').onclick=()=>{
+ const v=document.getElementById('blockDate').value;if(!v)return;
+ draft.blockedDates=draft.blockedDates||[];
+ if(!draft.blockedDates.includes(v))draft.blockedDates.push(v);
+ renderBlocked();
+};
+document.getElementById('saveAvail').onclick=()=>{
+ avail=structuredClone(draft);usingLocal=true;
+ localStorage.setItem('poshpolysh-availability',JSON.stringify(avail));
+ document.getElementById('previewBanner').classList.remove('hidden');
+ sel.time=null;renderAll();
+ document.getElementById('editorMsg').textContent='Saved on this device. Customers still see the published availability until the export code updates availability.json in the repo.';
+};
+document.getElementById('exportAvail').onclick=async()=>{
+ const code=JSON.stringify(draft,null,2);
+ try{await navigator.clipboard.writeText(code);document.getElementById('editorMsg').textContent='Export code copied. Send it to Basit/Dolly to publish, or paste it into availability.json in the GitHub repo.'}
+ catch(e){document.getElementById('importBox').value=code;document.getElementById('editorMsg').textContent='Copy failed, so the export code is in the box below. Copy it manually.'}
+};
+document.getElementById('importAvail').onclick=()=>{
+ try{const parsed=JSON.parse(document.getElementById('importBox').value);if(!parsed.weekly)throw new Error('bad');draft=parsed;renderEditor();document.getElementById('editorMsg').textContent='Imported into the editor. Tap Save to preview it on this device.'}
+ catch(e){document.getElementById('editorMsg').textContent='That code did not parse. Paste the full exported JSON.'}
+};
+document.getElementById('resetAvail').onclick=()=>{
+ localStorage.removeItem('poshpolysh-availability');usingLocal=false;avail=structuredClone(published);
+ document.getElementById('previewBanner').classList.add('hidden');sel.time=null;renderAll();renderEditor();
+ document.getElementById('editorMsg').textContent='Back to published availability.';
+};
+loadAvail();
+</script>
+</body>
+</html>
