@@ -17,9 +17,9 @@ GitHub Pages is static hosting. That means:
 
 ## Menu
 
-- Full sets: Short $25 / Medium $30 / Long $35 / X-Long $40
-- Fill-ins: Short $15 / Medium $20 / Long $25 / X-Long $30
-- Art tiers (assumed add-on, estimate confirmed by PoshPolysh): Tier 1 $20, Tier 2 $25, Tier 3 $30, Tier 4 $40
+- Full sets: Short $30 / Medium $35 / Long $40 / X-Long $45
+- Fill-ins: Short $20 / Medium $25 / Long $30 / X-Long $35
+- Art tiers (assumed add-on, estimate confirmed by PoshPolysh): Tier 1 $25, Tier 2 $30, Tier 3 $35, Tier 4 $45+ (starting at)
 - Toes: acrylic $20-25, gel polish $10
 - Lengths: short 0-2, medium 3-4, long 5-7, x-long 8-10
 

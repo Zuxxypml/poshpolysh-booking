@@ -87,7 +87,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px;line-
 <li><b>Tier 1:</b> traditional French, simple art (lines/dots), one colour polish/airbrush/cat eye, blooming gel</li>
 <li><b>Tier 2:</b> 3D lines and art, two charms per hand, three designs, isolated chrome, minimal rhinestone, ombre</li>
 <li><b>Tier 3:</b> almost every nail different, 3D art up to 3 nails/hand, 1-2 junk nails, blinged Frenchie 2/hand, 3+ charms/hand, detailed art</li>
-<li><b>Tier 4:</b> fully customized, every nail different, detailed 3D art, 3+ junk nails, blinged Frenchie 3+/hand, 3+ bangled nails, detailed art</li>
+<li><b>Tier 4 ($45+):</b> fully customized, every nail different, detailed 3D art, 3+ junk nails, blinged Frenchie 3+/hand, 3+ bangled nails, detailed art</li>
 </ul>
 </section>
 
@@ -146,8 +146,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px;line-
 <script>
 const MENU={
  services:[
-  {id:'full',name:'Full set',desc:'New acrylic set',prices:{short:25,medium:30,long:35,xlong:40}},
-  {id:'fill',name:'Fill-in',desc:'Refill existing set',prices:{short:15,medium:20,long:25,xlong:30}},
+  {id:'full',name:'Full set',desc:'New acrylic set',prices:{short:30,medium:35,long:40,xlong:45}},
+  {id:'fill',name:'Fill-in',desc:'Refill existing set',prices:{short:20,medium:25,long:30,xlong:35}},
   {id:'toes',name:'Toes',desc:'Acrylic toes or gel polish',prices:null}
  ],
  lengths:[
@@ -157,10 +157,10 @@ const MENU={
  toes:[{id:'acrylic',name:'Acrylic toes',priceLabel:'$20-25',price:20,range:true},{id:'gel',name:'Gel polish',priceLabel:'$10',price:10}],
  tiers:[
   {id:'none',name:'No art tier',price:0,desc:'Plain set'},
-  {id:'t1',name:'Tier 1',price:20,desc:'French, simple art, one colour'},
-  {id:'t2',name:'Tier 2',price:25,desc:'Charms, chrome, ombre'},
-  {id:'t3',name:'Tier 3',price:30,desc:'3D, junk nails, detailed art'},
-  {id:'t4',name:'Tier 4',price:40,desc:'Fully customized, every nail different'}
+  {id:'t1',name:'Tier 1',price:25,desc:'French, simple art, one colour'},
+  {id:'t2',name:'Tier 2',price:30,desc:'Charms, chrome, ombre'},
+  {id:'t3',name:'Tier 3',price:35,desc:'3D, junk nails, detailed art'},
+  {id:'t4',name:'Tier 4',price:45,startingAt:true,desc:'Fully customized, every nail different'}
  ]
 };
 const DAYNAMES=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -200,7 +200,7 @@ function renderServices(){
  const tb=document.getElementById('toes');tb.innerHTML='';
  MENU.toes.forEach(t=>tb.appendChild(optBtn(t.name,'',t.priceLabel,sel.toes===t.id,()=>{sel.toes=t.id;renderAll()})));
  const tierBox=document.getElementById('tiers');tierBox.innerHTML='';
- MENU.tiers.forEach(t=>tierBox.appendChild(optBtn(t.name,t.desc,t.price?'+$'+t.price:'',sel.tier===t.id,()=>{sel.tier=t.id;renderAll()})));
+ MENU.tiers.forEach(t=>tierBox.appendChild(optBtn(t.name,t.desc,t.price?'+$'+t.price+(t.startingAt?'+':''):'',sel.tier===t.id,()=>{sel.tier=t.id;renderAll()})));
 }
 function availableTimes(dateStr){
  const d=new Date(dateStr+'T12:00:00');
@@ -235,7 +235,7 @@ function estimate(){
  const svc=MENU.services.find(s=>s.id===sel.service);
  const tier=MENU.tiers.find(t=>t.id===sel.tier);
  const total=svc.prices[sel.length]+tier.price;
- return{label:'$'+total,low:total};
+ return{label:'$'+total+(tier.startingAt?'+':''),low:total};
 }
 function summaryText(){
  const svc=MENU.services.find(s=>s.id===sel.service);
@@ -248,7 +248,7 @@ function summaryText(){
  else{
   const len=MENU.lengths.find(l=>l.id===sel.length);
   lines.push('Service: '+svc.name+', '+len.name+' length ('+len.guide+') - $'+svc.prices[sel.length]);
-  lines.push('Art: '+tier.name+(tier.price?' (+$'+tier.price+')':''));
+  lines.push('Art: '+tier.name+(tier.price?' (+$'+tier.price+(tier.startingAt?'+':'')+')':''));
  }
  lines.push('Estimated total: '+estimate().label+' (to be confirmed)');
  lines.push('Requested: '+(sel.date?prettyDate(sel.date):'date to pick')+(sel.time?' at '+fmtTime(sel.time):''));
