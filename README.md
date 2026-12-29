@@ -2,7 +2,7 @@
 
 Static booking-request page for **PoshPolysh** (@poshpolysh), private nail tech specializing in acrylics, Scarborough / Victoria Park area.
 
-**Powered by ReplyVend** — DM-to-sale booking for beauty pros. PoshPolysh is the pilot client; the customer-facing page keeps PoshPolysh branding primary, with a Powered by ReplyVend badge in the footer.
+**Powered by ReplyVend** — DM-to-sale booking for small businesses. PoshPolysh is the pilot client; the customer-facing page keeps PoshPolysh branding primary, with a Powered by ReplyVend badge in the footer.
 
 Customers pick a service, length, art tier, date and time, get an estimated total, and send the ready-made booking request via Instagram DM. There is no backend and no payment on this page. A deposit to secure the appointment is confirmed in DM.
 
