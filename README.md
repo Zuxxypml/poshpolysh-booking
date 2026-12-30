@@ -4,16 +4,16 @@ Static booking-request page for **PoshPolysh** (@poshpolysh), private nail tech 
 
 **Powered by ReplyVend** — DM-to-sale booking for small businesses. PoshPolysh is the pilot client; the customer-facing page keeps PoshPolysh branding primary, with a Powered by ReplyVend badge in the footer.
 
-Customers pick a service, length, art tier, date and time, get an estimated total, and send the ready-made booking request via Instagram DM. There is no backend and no payment on this page. A deposit to secure the appointment is confirmed in DM.
+Customers pick a service, length, art tier, date and time, get an estimated total, and send the ready-made booking request via Instagram DM. There is no backend and no payment on this page. No deposit is required.
 
 ## How availability works (important)
 
 GitHub Pages is static hosting. That means:
 
 - Customers see the availability published in [`availability.json`](availability.json) in this repo.
-- The **Owner: edit availability** editor on the page saves changes in `localStorage` on that device only, so Cleo can preview her week on her phone.
+- The **Owner: edit availability** editor (open the page with `?owner=1`) saves changes in `localStorage` on that device only, so Cleo can preview her week on her phone.
 - Editor changes do **not** auto-publish to customers. To publish, export the availability JSON/code from the editor and update `availability.json` in this repo (Basit/Dolly can do this, or Cleo can export and send it over).
-- Default template is Tue-Sat, 10:00 AM-6:00 PM start times, to be confirmed by PoshPolysh.
+- Confirmed hours (Dec 29, 2026): Mon-Fri 5/6/7 PM; Sat 9:00 AM, 11:30 AM, 2:00, 4:30, 7:00, 9:00 PM; Sun 10:00 AM, 6:00, 7:00 PM. No deposit.
 
 ## Menu
 
@@ -25,6 +25,6 @@ GitHub Pages is static hosting. That means:
 
 ## Next steps to a real bridge
 
-1. Confirm prices, tier add-on rule, deposit, hours, and cancellation policy with PoshPolysh.
+1. Confirm tier add-on rule and cancellation policy with PoshPolysh. Prices, no-deposit, and hours confirmed Dec 29, 2026.
 2. Put the live link in the @poshpolysh bio.
 3. Later: official Instagram Messaging API / WhatsApp Business API for in-DM auto-replies. Never password sharing or unofficial automation.
