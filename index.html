@@ -39,7 +39,7 @@ label{font-size:13px;color:var(--muted);display:block;margin:12px 0 5px}
 .note{font-size:13px;color:var(--muted);line-height:1.55}
 .banner{background:#fff3cd;border:1px solid #ecd28a;color:#6b5510;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:12px 0;line-height:1.5}
 .hidden{display:none}
-.dayrow{display:grid;grid-template-columns:86px 52px 1fr 1fr;gap:8px;align-items:center;margin:8px 0}
+.dayrow{display:grid;grid-template-columns:86px 52px 1fr;gap:8px;align-items:center;margin:8px 0}
 .dayrow select{padding:9px}
 .switch{width:48px;height:28px;border-radius:999px;border:1.5px solid var(--line);background:#eee;position:relative;cursor:pointer;padding:0}
 .switch::after{content:"";position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.15s}
@@ -52,7 +52,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px;line-
 .powered a{color:var(--pink);text-decoration:none}
 .rv-note{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0}
 .tierlist{font-size:13px;color:var(--muted);line-height:1.55;margin:10px 0 0;padding-left:18px}
-@media(max-width:430px){h1{font-size:36px}.grid3{grid-template-columns:1fr 1fr}.dayrow{grid-template-columns:74px 48px 1fr 1fr}}
+@media(max-width:430px){h1{font-size:36px}.grid3{grid-template-columns:1fr 1fr}.dayrow{grid-template-columns:74px 48px 1fr}}
 </style>
 </head>
 <body>
@@ -107,7 +107,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px;line-
 <label>Inspo / notes (optional)</label>
 <textarea id="custNotes" rows="2" placeholder="Colours, shape, occasion... you can send inspo photos in the DM"></textarea>
 <div class="total"><span>Estimated total<br>confirmed by PoshPolysh</span><b id="total">$0</b></div>
-<p class="note">Deposit to secure your appointment, amount confirmed in DM. Exact location is shared after confirmation.</p>
+<p class="note">No deposit needed. Exact location is shared after confirmation.</p>
 <label>Ready-to-send message</label>
 <div class="summary" id="summary">Pick a service, date and time above.</div>
 <button class="btn ghost" id="copyBtn">Copy booking request</button>
@@ -116,7 +116,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px;line-
 <p class="rv-note">Booking powered by ReplyVend</p>
 </section>
 
-<section class="card">
+<section class="card hidden" id="ownerSection">
 <h2>Owner</h2>
 <p class="hint">For PoshPolysh: set this week's availability. Changes save on this device for preview; export and update the published file so customers see them.</p>
 <button class="btn brown" id="toggleEditor">Edit availability</button>
@@ -168,13 +168,13 @@ let published=null, avail=null, usingLocal=false;
 let sel={service:'full',length:'medium',toes:'acrylic',tier:'none',date:null,time:null};
 
 function fmtTime(t){let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap}
-function slotsFor(day){const d=avail.weekly[day];if(!d||!d.enabled)return[];let out=[];let[h]=d.start.split(':').map(Number);let[e]=d.end.split(':').map(Number);for(let x=h;x<e;x++)out.push(String(x).padStart(2,'0')+':00');return out}
+function slotsFor(day){const d=avail.weekly[day];if(!d||!d.enabled)return[];if(Array.isArray(d.slots))return d.slots.slice();let out=[];let[h]=d.start.split(':').map(Number);let[e]=d.end.split(':').map(Number);for(let x=h;x<e;x++)out.push(String(x).padStart(2,'0')+':00');return out}
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function prettyDate(s){const d=new Date(s+'T12:00:00');return DAYNAMES[d.getDay()]+', '+d.toLocaleDateString('en-CA',{month:'long',day:'numeric'})}
 
 async function loadAvail(){
  try{published=await (await fetch('availability.json',{cache:'no-store'})).json()}catch(e){
-  published={weekly:{0:{enabled:false,start:'10:00',end:'18:00'},1:{enabled:false,start:'10:00',end:'18:00'},2:{enabled:true,start:'10:00',end:'18:00'},3:{enabled:true,start:'10:00',end:'18:00'},4:{enabled:true,start:'10:00',end:'18:00'},5:{enabled:true,start:'10:00',end:'18:00'},6:{enabled:true,start:'10:00',end:'18:00'}},blockedDates:[],blockedSlots:{}};
+  published={weekly:{0:{enabled:true,slots:['10:00','18:00','19:00']},1:{enabled:true,slots:['17:00','18:00','19:00']},2:{enabled:true,slots:['17:00','18:00','19:00']},3:{enabled:true,slots:['17:00','18:00','19:00']},4:{enabled:true,slots:['17:00','18:00','19:00']},5:{enabled:true,slots:['17:00','18:00','19:00']},6:{enabled:true,slots:['09:00','11:30','14:00','16:30','19:00','21:00']}},blockedDates:[],blockedSlots:{}};
  }
  const local=localStorage.getItem('poshpolysh-availability');
  if(local){try{avail=JSON.parse(local);usingLocal=true}catch(e){avail=structuredClone(published)}}
@@ -253,7 +253,7 @@ function summaryText(){
  lines.push('Estimated total: '+estimate().label+' (to be confirmed)');
  lines.push('Requested: '+(sel.date?prettyDate(sel.date):'date to pick')+(sel.time?' at '+fmtTime(sel.time):''));
  if(notes)lines.push('Notes: '+notes);
- lines.push('I can send inspo photos here. Please let me know the deposit to secure my spot.');
+ lines.push('I can send inspo photos here. Please let me know if this time works.');
  return lines.join('\n');
 }
 function renderSummary(){
@@ -273,19 +273,19 @@ document.getElementById('copyBtn').onclick=async()=>{
 
 /* Owner editor */
 let draft=null;
-function hourOptions(selected){let out='';for(let h=7;h<=21;h++){const v=String(h).padStart(2,'0')+':00';out+='<option value="'+v+'"'+(v===selected?' selected':'')+'>'+fmtTime(v)+'</option>'}return out}
 function renderEditor(){
  draft=structuredClone(avail);
  const box=document.getElementById('days');box.innerHTML='';
  [1,2,3,4,5,6,0].forEach(day=>{
-  const d=draft.weekly[day]||{enabled:false,start:'10:00',end:'18:00'};draft.weekly[day]=d;
+  const d=draft.weekly[day]||{enabled:false,slots:[]};draft.weekly[day]=d;
+  if(!Array.isArray(d.slots))d.slots=slotsFor(day);
   const row=document.createElement('div');row.className='dayrow';
   row.innerHTML='<b>'+DAYNAMES[day].slice(0,3)+'</b>';
   const sw=document.createElement('button');sw.className='switch'+(d.enabled?' on':'');sw.setAttribute('aria-label',DAYNAMES[day]+' on or off');
   sw.onclick=()=>{d.enabled=!d.enabled;sw.classList.toggle('on',d.enabled)};
-  const start=document.createElement('select');start.innerHTML=hourOptions(d.start);start.onchange=()=>d.start=start.value;
-  const end=document.createElement('select');end.innerHTML=hourOptions(d.end);end.onchange=()=>d.end=end.value;
-  row.append(sw,start,end);box.appendChild(row);
+  const slots=document.createElement('input');slots.value=d.slots.join(', ');slots.placeholder='17:00, 18:00, 19:00';slots.setAttribute('aria-label',DAYNAMES[day]+' start times');
+  slots.onchange=()=>{d.slots=slots.value.split(',').map(x=>x.trim()).filter(x=>/^\d{1,2}:\d{2}$/.test(x)).map(x=>x.padStart(5,'0'));slots.value=d.slots.join(', ')};
+  row.append(sw,slots);box.appendChild(row);
  });
  renderBlocked();
 }
@@ -323,6 +323,7 @@ document.getElementById('resetAvail').onclick=()=>{
  document.getElementById('previewBanner').classList.add('hidden');sel.time=null;renderAll();renderEditor();
  document.getElementById('editorMsg').textContent='Back to published availability.';
 };
+if(new URLSearchParams(location.search).get('owner')==='1')document.getElementById('ownerSection').classList.remove('hidden');
 loadAvail();
 </script>
 </body>
